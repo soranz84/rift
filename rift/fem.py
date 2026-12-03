@@ -311,9 +311,8 @@ class SSRAnalysis:
         # acceptance test: viscoplastic relaxation reaches a stationary state at any reduction
         # factor, so a fixed-point test cannot discriminate stable from unstable -- the
         # discriminator has to be whether the plastic state is admissible (all Gauss points on
-        # or inside the yield surface), which is what ``stress_tol`` tests.  Documented in
-        # docs/verification-defects.md, Defect 5, together with the mesh sensitivity of that
-        # max-statistic.
+        # or inside the yield surface), which is what ``stress_tol`` tests.  That max-statistic
+        # is mesh-sensitive, so check every factor of safety on at least two meshes.
         self.disp_tol = float(disp_tol)
         self.rel_du_last = float("inf")
         self.bond_excess_last = 0.0

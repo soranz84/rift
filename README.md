@@ -59,6 +59,19 @@ ana = SSRAnalysis(mesh, QuadField(mesh), soil, active,
 fs, trace = ana.factor_of_safety(lo=0.6, hi=2.2, tol=0.02, max_steps=7)
 ```
 
+## Agent skill
+
+`skills/rift/SKILL.md` tells an AI agent when and how to use rift: what it can
+and cannot model, the workflow, and the checks to run before a factor of safety
+is reported. To make it available to Claude Code, copy the folder to
+`~/.claude/skills/rift/` (all projects) or `.claude/skills/rift/` (one project).
+
+## Limitations
+
+rift models one homogeneous Mohr–Coulomb soil. Pore pressure enters only
+through a pore-pressure ratio `ru`. There are no layers, water tables, external
+loads or staged construction yet.
+
 ## Reference
 
 Griffiths, D. V., & Lane, P. A. (1999). Slope stability analysis by finite elements.
