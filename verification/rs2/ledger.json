@@ -1,0 +1,1604 @@
+{
+ "note": "Draft ledger of the RS2 Slope Stability Verification Manual, Parts I-IV, extracted automatically from the PDF text on 3 Dec 2026. Only entries with checked=true have been compared with the manual by hand; rs2_ssr_unchecked and needs_draft are machine-extracted and may be wrong. Part II section 35 and Part III section 1 are missing.",
+ "problems": [
+  {
+   "part": "I",
+   "section": "1",
+   "title": "Simple slope stability assessment",
+   "pdf_page": 5,
+   "slide2_problem": 1,
+   "rs2_ssr": 0.99,
+   "checked": true,
+   "rift_case": "vp001",
+   "rift_status": "analysed"
+  },
+  {
+   "part": "I",
+   "section": "2",
+   "title": "Non-Homogeneous Slope",
+   "pdf_page": 7,
+   "slide2_problem": 3,
+   "rs2_ssr_unchecked": 1.36,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "3",
+   "title": "Non-Homogeneous Slope with Seismic Load",
+   "pdf_page": 9,
+   "slide2_problem": 4,
+   "rs2_ssr_unchecked": 0.97,
+   "checked": false,
+   "needs_draft": [
+    "seismic",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "4",
+   "title": "Dry slope stability assessment of Talbingo Dam",
+   "pdf_page": 11,
+   "slide2_problem": 5,
+   "rs2_ssr_unchecked": 1.88,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "5",
+   "title": "Water Table with Weak Seam",
+   "pdf_page": 13,
+   "slide2_problem": 7,
+   "rs2_ssr_unchecked": 1.26,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "weak_layer",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "6",
+   "title": "Slope with Load and Pore Pressure Defined by Water Table",
+   "pdf_page": 15,
+   "slide2_problem": 9,
+   "rs2_ssr_unchecked": 0.69,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "tension_crack"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "7",
+   "title": "Slope with Pore Pressure Defined by Digitized Total Head Grid",
+   "pdf_page": 18,
+   "slide2_problem": 10,
+   "rs2_ssr_unchecked": 1.48,
+   "checked": false,
+   "needs_draft": [
+    "pore_grid",
+    "staged"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "8",
+   "title": "Slope Stability with a Pore Pressure Grid",
+   "pdf_page": 20,
+   "slide2_problem": 11,
+   "rs2_ssr_unchecked": 0.96,
+   "checked": false,
+   "needs_draft": [
+    "pore_grid"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "9",
+   "title": "Pore Pressure Grid with Two Limit Sets",
+   "pdf_page": 22,
+   "slide2_problem": 13,
+   "rs2_ssr_unchecked": 1.31,
+   "checked": false,
+   "needs_draft": [
+    "pore_grid",
+    "layers",
+    "elastic_zone"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "10",
+   "title": "Simple Slope Stability Assessment II",
+   "pdf_page": 25,
+   "slide2_problem": 14,
+   "rs2_ssr": 1.4,
+   "checked": true,
+   "rift_case": "vp014",
+   "rift_status": "analysed"
+  },
+  {
+   "part": "I",
+   "section": "11",
+   "title": "Layered Slope Stability Assessment",
+   "pdf_page": 27,
+   "slide2_problem": 15,
+   "rs2_ssr_unchecked": 0.39,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "12",
+   "title": "Simple Slope with Water Table",
+   "pdf_page": 30,
+   "slide2_problem": 16,
+   "rs2_ssr_unchecked": 1.09,
+   "checked": false,
+   "needs_draft": [
+    "water_table"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "13",
+   "title": "Simple Slope III",
+   "pdf_page": 33,
+   "slide2_problem": 17,
+   "rs2_ssr": 1.33,
+   "checked": true,
+   "rift_case": "vp017",
+   "rift_status": "analysed"
+  },
+  {
+   "part": "I",
+   "section": "14",
+   "title": "Simple Slope with Pore Pressure Defined by Ru Value",
+   "pdf_page": 36,
+   "slide2_problem": 18,
+   "rs2_ssr": 0.98,
+   "checked": true,
+   "rift_case": "vp018",
+   "rift_status": "analysed"
+  },
+  {
+   "part": "I",
+   "section": "15",
+   "title": "Layered Slope II",
+   "pdf_page": 38,
+   "slide2_problem": 19,
+   "rs2_ssr_unchecked": 1.39,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "16",
+   "title": "Layered Slope and a Water Table with Weak Seam",
+   "pdf_page": 40,
+   "slide2_problem": 20,
+   "rs2_ssr_unchecked": 1.02,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "weak_layer",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "17",
+   "title": "Slope with Three Different Pore Pressure Conditions",
+   "pdf_page": 42,
+   "slide2_problem": 21,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "water_table"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "18",
+   "title": "Slope with 3 Different Pore Pressure Conditions and a Weak Seam",
+   "pdf_page": 44,
+   "slide2_problem": 22,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "weak_layer",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "19",
+   "title": "Undrained Layered Slope",
+   "pdf_page": 47,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": 1.41,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "20",
+   "title": "Slope with Vertical Load (Prandtl’s Wedge)",
+   "pdf_page": 49,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": 1.0,
+   "checked": false,
+   "needs_draft": [
+    "load"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "21",
+   "title": "Slope with Vertical Load (Prandtl’s Wedge Bearing Capacity)",
+   "pdf_page": 52,
+   "slide2_problem": 26,
+   "rs2_ssr_unchecked": 1.01,
+   "checked": false,
+   "needs_draft": [
+    "load"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "22",
+   "title": "Layered Slope with Undulating Bedrock",
+   "pdf_page": 54,
+   "slide2_problem": 27,
+   "rs2_ssr_unchecked": 1.52,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage",
+    "load",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "23",
+   "title": "Underwater Slope with Linearly Varying Cohesion",
+   "pdf_page": 57,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": 1.12,
+   "checked": false,
+   "needs_draft": [
+    "ponded",
+    "undrained_profile",
+    "elastic_zone"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "24",
+   "title": "Layered Slope with Geosynthetic Reinforcement",
+   "pdf_page": 59,
+   "slide2_problem": 32,
+   "rs2_ssr_unchecked": 1.15,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement",
+    "undrained_profile",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "25",
+   "title": "Syncrude Tailings Dyke with Multiple Phreatic Surfaces",
+   "pdf_page": 63,
+   "slide2_problem": 33,
+   "rs2_ssr_unchecked": 1.29,
+   "checked": false,
+   "needs_draft": [
+    "water_table"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "26",
+   "title": "Clarence Cannon Dam",
+   "pdf_page": 66,
+   "slide2_problem": 34,
+   "rs2_ssr_unchecked": 2.29,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "27",
+   "title": "Homogeneous Slope with Pore Pressure Defined by Ru",
+   "pdf_page": 69,
+   "slide2_problem": 36,
+   "rs2_ssr": 1.31,
+   "checked": true,
+   "rift_case": "vp036",
+   "rift_status": "analysed"
+  },
+  {
+   "part": "I",
+   "section": "28",
+   "title": "Finite Element Analysis with Groundwater and Stress",
+   "pdf_page": 72,
+   "slide2_problem": 38,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage",
+    "layers",
+    "elastic_zone"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "29",
+   "title": "Homogeneous Slope Stability with Power Curve Strength Criterion",
+   "pdf_page": 76,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement",
+    "tension_crack",
+    "power_curve"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "30",
+   "title": "Geosynthetic Reinforced Embankment on Soft Soil",
+   "pdf_page": 80,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement",
+    "power_curve"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "31",
+   "title": "Homogeneous Slope Analysis Comparing Mohr-Coulomb and Power Curve",
+   "pdf_page": 83,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "power_curve",
+    "hoek_brown"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "32",
+   "title": "Homogeneous Slope with Tension Crack and Water Table",
+   "pdf_page": 86,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "tension_crack",
+    "power_curve"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "33",
+   "title": "Homogeneous Slope Analysis Comparing Mohr-Coulomb and Power Curve",
+   "pdf_page": 89,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "tension_crack",
+    "power_curve"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "I",
+   "section": "34",
+   "title": "Homogeneous Slope Analysis Comparing Mohr-Coulomb and Power Curve",
+   "pdf_page": 91,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "seepage",
+    "seismic",
+    "reinforcement",
+    "power_curve",
+    "staged"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "36",
+   "title": "Seepage analysis homogeneous slope",
+   "pdf_page": 6,
+   "slide2_problem": 71,
+   "rs2_ssr_unchecked": 1.12,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "37",
+   "title": "Seepage analysis of Earth embankment with Layered Foundation",
+   "pdf_page": 10,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": 0.95,
+   "checked": false,
+   "needs_draft": [
+    "seepage",
+    "ponded",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "38",
+   "title": "Cohesionless Earth Embankment with Saturated Clay Foundation",
+   "pdf_page": 12,
+   "slide2_problem": 74,
+   "rs2_ssr_unchecked": 1.21,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "39",
+   "title": "Earth Embankment with Infinite Slope Mechanism",
+   "pdf_page": 14,
+   "slide2_problem": 76,
+   "rs2_ssr_unchecked": 0.97,
+   "checked": false,
+   "needs_draft": [
+    "seepage",
+    "ponded"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "40",
+   "title": "Seepage Analysis of a Dam with Impermeable Foundation",
+   "pdf_page": 16,
+   "slide2_problem": 77,
+   "rs2_ssr_unchecked": 1.52,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage",
+    "ponded"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "41",
+   "title": "Earth Embankment with Infinite Slope Mechanism",
+   "pdf_page": 20,
+   "slide2_problem": 79,
+   "rs2_ssr_unchecked": 1.47,
+   "checked": false,
+   "needs_draft": [
+    "elastic_zone"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "42",
+   "title": "Planned Cross Section of James Dike",
+   "pdf_page": 23,
+   "slide2_problem": 75,
+   "rs2_ssr_unchecked": 1.26,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "43",
+   "title": "Earth Embankment with Infinite Slope Mechanism II",
+   "pdf_page": 25,
+   "slide2_problem": 81,
+   "rs2_ssr_unchecked": 1.19,
+   "checked": false,
+   "needs_draft": [
+    "elastic_zone"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "44",
+   "title": "Seepage Analysis for an Earth Embankment",
+   "pdf_page": 28,
+   "slide2_problem": 82,
+   "rs2_ssr_unchecked": 1.51,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "45",
+   "title": "Earth Embankment with Varying Undrained Shear Strength Profiles",
+   "pdf_page": 30,
+   "slide2_problem": 83,
+   "rs2_ssr_unchecked": 1.32,
+   "checked": false,
+   "needs_draft": [
+    "undrained_profile"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "46",
+   "title": "Earth Embankment with Varying Undrained Shear Strength Profiles II",
+   "pdf_page": 33,
+   "slide2_problem": 84,
+   "rs2_ssr_unchecked": 0.78,
+   "checked": false,
+   "needs_draft": [
+    "undrained_profile"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "47",
+   "title": "Simple Purely Cohesive Slope with Varying Thickness",
+   "pdf_page": 38,
+   "slide2_problem": 78,
+   "rs2_ssr_unchecked": 1.03,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "48",
+   "title": "Multi-Tiered Wall (3 Tiers)",
+   "pdf_page": 43,
+   "slide2_problem": 87,
+   "rs2_ssr_unchecked": 1.05,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "49",
+   "title": "Multi-Tiered Wall (Effects of Fill Quality)",
+   "pdf_page": 46,
+   "slide2_problem": 88,
+   "rs2_ssr_unchecked": 1.08,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "50",
+   "title": "Multi-Tiered Wall (Effects of Reinforcement Length)",
+   "pdf_page": 49,
+   "slide2_problem": 89,
+   "rs2_ssr_unchecked": 0.93,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "51",
+   "title": "Multi-Tiered Wall (Effects of Reinforcement Type)",
+   "pdf_page": 52,
+   "slide2_problem": 90,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "52",
+   "title": "Multi-Tiered Wall (Effects of Foundation Strength)",
+   "pdf_page": 55,
+   "slide2_problem": 91,
+   "rs2_ssr_unchecked": 0.84,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "53",
+   "title": "Multi-Tiered Wall (Effects of Water Seepage)",
+   "pdf_page": 58,
+   "slide2_problem": 92,
+   "rs2_ssr_unchecked": 1.03,
+   "checked": false,
+   "needs_draft": [
+    "seepage",
+    "reinforcement"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "54",
+   "title": "Multi-Tiered Wall (Effects of Surcharge)",
+   "pdf_page": 61,
+   "slide2_problem": 93,
+   "rs2_ssr_unchecked": 0.92,
+   "checked": false,
+   "needs_draft": [
+    "load",
+    "reinforcement"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "55",
+   "title": "Multi-Tiered Wall (Effects of Tier Numbers)",
+   "pdf_page": 64,
+   "slide2_problem": 94,
+   "rs2_ssr_unchecked": 1.04,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "56",
+   "title": "Homogeneous slope, comparison with Z-Soil, Plaxis and Geo FEM",
+   "pdf_page": 67,
+   "slide2_problem": null,
+   "rs2_ssr": 2.14,
+   "checked": true,
+   "rift_case": "ii56-5",
+   "rift_status": "analysed"
+  },
+  {
+   "part": "II",
+   "section": "57",
+   "title": "Homogeneous slope, comparison with Z-Soil, Plaxis and Geo FEM II",
+   "pdf_page": 78,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "II",
+   "section": "58",
+   "title": "Homogeneous slope, comparison with Z-Soil, Plaxis and Geo FEM III",
+   "pdf_page": 91,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "III",
+   "section": "III.2",
+   "title": "Generalized Hoek-Brown Failure Criterion for a Homogeneous Slope",
+   "pdf_page": 6,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "hoek_brown"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "III",
+   "section": "III.3",
+   "title": "Local and Global Minima Studied for a Homogeneous Slope",
+   "pdf_page": 9,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "III",
+   "section": "III.4",
+   "title": "Stability of a Three Layered Slope With a Soft Band",
+   "pdf_page": 13,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": 0.88,
+   "checked": false,
+   "needs_draft": [
+    "weak_layer",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "III",
+   "section": "III.5",
+   "title": "Slope Stability Assessment of a Homogeneous Slope",
+   "pdf_page": 21,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "III",
+   "section": "III.6",
+   "title": "Slope Stability Assessment of Three Homogeneous Landslides",
+   "pdf_page": 23,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "seismic"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "III",
+   "section": "III.7",
+   "title": "Slope Stability Assessment of a Tailings Dam",
+   "pdf_page": 34,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "III",
+   "section": "III.8",
+   "title": "Embankment basal stability",
+   "pdf_page": 36,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "III",
+   "section": "III.9",
+   "title": "Stability of earth dam under steady & transient unsaturated seepage",
+   "pdf_page": 40,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "seepage",
+    "staged"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "III",
+   "section": "III.10",
+   "title": "Stability of seismically loaded slopes",
+   "pdf_page": 44,
+   "slide2_problem": null,
+   "rs2_ssr_unchecked": null,
+   "checked": false,
+   "needs_draft": [
+    "seepage",
+    "seismic",
+    "hoek_brown",
+    "layers",
+    "staged"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "1",
+   "title": "Slope, homogeneous",
+   "pdf_page": 7,
+   "slide2_problem": 1,
+   "rs2_ssr": 0.98,
+   "checked": true,
+   "rift_case": "vp001",
+   "rift_status": "analysed"
+  },
+  {
+   "part": "IV",
+   "section": "2",
+   "title": "Slope, homogeneous, tension crack",
+   "pdf_page": 9,
+   "slide2_problem": 2,
+   "rs2_ssr_unchecked": 1.63,
+   "checked": false,
+   "needs_draft": [
+    "tension_crack"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "3",
+   "title": "Slope, (3) materials",
+   "pdf_page": 11,
+   "slide2_problem": 3,
+   "rs2_ssr_unchecked": 1.34,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "4",
+   "title": "Slope, (3) materials, seismic",
+   "pdf_page": 13,
+   "slide2_problem": 4,
+   "rs2_ssr_unchecked": 0.95,
+   "checked": false,
+   "needs_draft": [
+    "seismic",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "5",
+   "title": "Dam, (4) materials",
+   "pdf_page": 15,
+   "slide2_problem": 5,
+   "rs2_ssr_unchecked": 1.9,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "6",
+   "title": "Dam, (4) materials, predefined slip surface",
+   "pdf_page": 18,
+   "slide2_problem": 6,
+   "rs2_ssr_unchecked": 2.15,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "7",
+   "title": "Slope, (2) materials, weak layer",
+   "pdf_page": 21,
+   "slide2_problem": 7,
+   "rs2_ssr_unchecked": 1.24,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "tension_crack",
+    "weak_layer",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "9",
+   "title": "Slope, (2) materials, weak layer, water table, distributed load",
+   "pdf_page": 23,
+   "slide2_problem": 9,
+   "rs2_ssr_unchecked": 0.76,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "load",
+    "weak_layer",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "10",
+   "title": "Slope, homogeneous, pore pressure grid, ponded water",
+   "pdf_page": 27,
+   "slide2_problem": 10,
+   "rs2_ssr_unchecked": 1.46,
+   "checked": false,
+   "needs_draft": [
+    "pore_grid",
+    "ponded",
+    "staged"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "14",
+   "title": "Slope Homogenous",
+   "pdf_page": 30,
+   "slide2_problem": 14,
+   "rs2_ssr": 1.39,
+   "checked": true,
+   "rift_case": "vp014",
+   "rift_status": "analysed"
+  },
+  {
+   "part": "IV",
+   "section": "15",
+   "title": "Slope, (3) materials, weak layer",
+   "pdf_page": 34,
+   "slide2_problem": 15,
+   "rs2_ssr_unchecked": 0.41,
+   "checked": false,
+   "needs_draft": [
+    "weak_layer",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "16",
+   "title": "Slope, homogeneous, water table",
+   "pdf_page": 37,
+   "slide2_problem": 16,
+   "rs2_ssr_unchecked": 1.09,
+   "checked": false,
+   "needs_draft": [
+    "water_table"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "17",
+   "title": "Slope, homogeneous",
+   "pdf_page": 40,
+   "slide2_problem": 17,
+   "rs2_ssr": 1.32,
+   "checked": true,
+   "rift_case": "vp017",
+   "rift_status": "analysed"
+  },
+  {
+   "part": "IV",
+   "section": "19",
+   "title": "Slope, (4) materials",
+   "pdf_page": 42,
+   "slide2_problem": 19,
+   "rs2_ssr_unchecked": 1.38,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "21",
+   "title": "Slope, homogeneous, ru pore pressure",
+   "pdf_page": 45,
+   "slide2_problem": 21,
+   "rs2_ssr_unchecked": 1.98,
+   "checked": false,
+   "needs_draft": [
+    "water_table"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "22",
+   "title": "Slope, (2) materials, weak layer, ru pore pressure",
+   "pdf_page": 50,
+   "slide2_problem": 22,
+   "rs2_ssr_unchecked": 1.26,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "weak_layer",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "24",
+   "title": "Slope, (3) materials",
+   "pdf_page": 54,
+   "slide2_problem": 24,
+   "rs2_ssr_unchecked": 1.42,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "25",
+   "title": "Bearing capacity test slope, homogenous, distributed load, predefined slip surface",
+   "pdf_page": 56,
+   "slide2_problem": 25,
+   "rs2_ssr_unchecked": 1.01,
+   "checked": false,
+   "needs_draft": [
+    "load"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "26",
+   "title": "Bearing capacity test prism, homogenous, distributed load, predefined slip surface",
+   "pdf_page": 60,
+   "slide2_problem": 26,
+   "rs2_ssr_unchecked": 1.0,
+   "checked": false,
+   "needs_draft": [
+    "load"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "32",
+   "title": "Reinforced Embankment, (7) materials, geosynthetic",
+   "pdf_page": 63,
+   "slide2_problem": 32,
+   "rs2_ssr_unchecked": 1.24,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement",
+    "undrained_profile",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "38",
+   "title": "Excavated slope, homogeneous, finite element groundwater seepage analysis, matric suction",
+   "pdf_page": 70,
+   "slide2_problem": 38,
+   "rs2_ssr_unchecked": 1.56,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage",
+    "layers",
+    "staged"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "39",
+   "title": "Reinforced embankment, (2) materials, tension crack, geosynthetic",
+   "pdf_page": 77,
+   "slide2_problem": 39,
+   "rs2_ssr_unchecked": 0.97,
+   "checked": false,
+   "needs_draft": [
+    "reinforcement",
+    "tension_crack",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "40",
+   "title": "Slope, homogeneous, sensitivity analysis",
+   "pdf_page": 84,
+   "slide2_problem": 40,
+   "rs2_ssr_unchecked": 0.97,
+   "checked": false,
+   "needs_draft": [
+    "power_curve"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "41",
+   "title": "Slope, homogeneous, ru pore pressure",
+   "pdf_page": 87,
+   "slide2_problem": 41,
+   "rs2_ssr_unchecked": 1.64,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "42",
+   "title": "Dam, (3) materials, water table, ponded water, tension crack",
+   "pdf_page": 89,
+   "slide2_problem": 42,
+   "rs2_ssr_unchecked": 1.84,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "ponded",
+    "tension_crack",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "44",
+   "title": "Slope, homogeneous",
+   "pdf_page": 91,
+   "slide2_problem": 44,
+   "rs2_ssr_unchecked": 0.96,
+   "checked": false,
+   "needs_draft": [
+    "power_curve"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "45",
+   "title": "Slope, homogeneous",
+   "pdf_page": 95,
+   "slide2_problem": 45,
+   "rs2_ssr_unchecked": 2.65,
+   "checked": false,
+   "needs_draft": [
+    "power_curve"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "51",
+   "title": "Slope, (4) materials, water table, tension crack, seismic",
+   "pdf_page": 98,
+   "slide2_problem": 51,
+   "rs2_ssr_unchecked": 1.22,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seismic",
+    "tension_crack",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "56",
+   "title": "Slope, homogeneous, water table, tension crack",
+   "pdf_page": 101,
+   "slide2_problem": 56,
+   "rs2_ssr_unchecked": 1.26,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "tension_crack"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "57",
+   "title": "Slope, homogeneous",
+   "pdf_page": 103,
+   "slide2_problem": 57,
+   "rs2_ssr_unchecked": 1.32,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "tension_crack",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "60",
+   "title": "Retaining wall, (2) materials, tension crack, distributed load, soil nails",
+   "pdf_page": 106,
+   "slide2_problem": 60,
+   "rs2_ssr_unchecked": 0.98,
+   "checked": false,
+   "needs_draft": [
+    "load",
+    "reinforcement",
+    "tension_crack",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "61",
+   "title": "Slope, homogeneous, composite surfaces",
+   "pdf_page": 109,
+   "slide2_problem": 61,
+   "rs2_ssr_unchecked": 1.34,
+   "checked": false,
+   "needs_draft": [
+    "power_curve"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "62",
+   "title": "Slope, homogeneous, ru pore pressure, seismic",
+   "pdf_page": 112,
+   "slide2_problem": 62,
+   "rs2_ssr_unchecked": 0.96,
+   "checked": false,
+   "needs_draft": [
+    "seismic"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "63",
+   "title": "Slope, (3) materials, seismic",
+   "pdf_page": 115,
+   "slide2_problem": 63,
+   "rs2_ssr_unchecked": 0.99,
+   "checked": false,
+   "needs_draft": [
+    "seismic",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "64",
+   "title": "Embankment, (4) materials, water table, tension crack",
+   "pdf_page": 117,
+   "slide2_problem": 64,
+   "rs2_ssr_unchecked": 2.37,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "tension_crack",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "65",
+   "title": "Embankment, (4) materials, water table, ponded water",
+   "pdf_page": 119,
+   "slide2_problem": 65,
+   "rs2_ssr_unchecked": 2.6,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "ponded",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "66",
+   "title": "Embankment, (4) materials, water table, ponded water",
+   "pdf_page": 121,
+   "slide2_problem": 66,
+   "rs2_ssr_unchecked": 2.22,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "ponded",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "67",
+   "title": "Embankment, (2) materials",
+   "pdf_page": 123,
+   "slide2_problem": 67,
+   "rs2_ssr_unchecked": 1.33,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "68",
+   "title": "Slope, homogeneous",
+   "pdf_page": 125,
+   "slide2_problem": 68,
+   "rs2_ssr_unchecked": 1.17,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "69",
+   "title": "Embankment, (2) materials, water table, ponded water",
+   "pdf_page": 127,
+   "slide2_problem": 69,
+   "rs2_ssr_unchecked": 1.94,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage",
+    "ponded",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "70",
+   "title": "Submerged slope, homogeneous, water table, ponded water",
+   "pdf_page": 129,
+   "slide2_problem": 70,
+   "rs2_ssr_unchecked": 1.58,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "ponded"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "71",
+   "title": "Slope, homogeneous, finite element groundwater seepage analysis, water table",
+   "pdf_page": 135,
+   "slide2_problem": 71,
+   "rs2_ssr_unchecked": 1.11,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "72",
+   "title": "Embankment dam, (4) materials, finite element groundwater seepage analysis, ponded water",
+   "pdf_page": 139,
+   "slide2_problem": 72,
+   "rs2_ssr_unchecked": 1.0,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage",
+    "ponded",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "74",
+   "title": "Embankment, (2) materials",
+   "pdf_page": 147,
+   "slide2_problem": 74,
+   "rs2_ssr_unchecked": 1.17,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "75",
+   "title": "Dyke, (4) materials",
+   "pdf_page": 149,
+   "slide2_problem": 75,
+   "rs2_ssr_unchecked": 1.19,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "76",
+   "title": "Embankment dam, homogeneous, finite element groundwater seepage analysis, ponded water",
+   "pdf_page": 151,
+   "slide2_problem": 76,
+   "rs2_ssr_unchecked": 0.97,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "seepage",
+    "ponded"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "78",
+   "title": "Slope, homogeneous",
+   "pdf_page": 154,
+   "slide2_problem": 78,
+   "rs2_ssr_unchecked": 1.06,
+   "checked": false,
+   "needs_draft": [],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "79",
+   "title": "Slope, (2) materials, infinite slope failure",
+   "pdf_page": 169,
+   "slide2_problem": 79,
+   "rs2_ssr_unchecked": 1.41,
+   "checked": false,
+   "needs_draft": [
+    "layers",
+    "elastic_zone"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "81",
+   "title": "Embankment, (2) materials, infinite slope failure",
+   "pdf_page": 173,
+   "slide2_problem": 81,
+   "rs2_ssr_unchecked": 1.23,
+   "checked": false,
+   "needs_draft": [
+    "layers",
+    "elastic_zone"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "82",
+   "title": "Embankment, (2) materials, water table",
+   "pdf_page": 177,
+   "slide2_problem": 82,
+   "rs2_ssr_unchecked": 1.5,
+   "checked": false,
+   "needs_draft": [
+    "water_table",
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "83",
+   "title": "Embankment, (2) materials",
+   "pdf_page": 179,
+   "slide2_problem": 83,
+   "rs2_ssr_unchecked": 1.29,
+   "checked": false,
+   "needs_draft": [
+    "layers"
+   ],
+   "rift_status": "not yet analysed"
+  },
+  {
+   "part": "IV",
+   "section": "102",
+   "title": "Embankment dam, homogeneous, rapid drawdown",
+   "pdf_page": 183,
+   "slide2_problem": 102,
+   "rs2_ssr_unchecked": 2.43,
+   "checked": false,
+   "needs_draft": [
+    "seepage",
+    "seismic",
+    "reinforcement",
+    "staged"
+   ],
+   "rift_status": "not yet analysed"
+  }
+ ]
+}

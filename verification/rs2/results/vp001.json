@@ -1,0 +1,348 @@
+{
+ "rift_version": "0.1.0",
+ "status": "ok",
+ "title": "vp001: ACADS 1(a), homogeneous slope (Giam & Donald 1989)",
+ "input": {
+  "file": "<dict>",
+  "sha256": "7f4e20c92a04719bb2353e3f57661e1fce3cafd2e3ce0fd878b7bb4c84df8dc9"
+ },
+ "method": "finite-element strength reduction: plane strain, Q4, 2x2 Gauss, viscoplastic Mohr-Coulomb, bisection on c/F and tan(phi)/F",
+ "factor_of_safety": 0.9631,
+ "accuracy": 0.0013,
+ "bracket": [
+  0.9618164062499999,
+  0.9644531249999999
+ ],
+ "mesh_spread": 0.0316,
+ "meshes": [
+  {
+   "mesh": [
+    50,
+    15
+   ],
+   "elements": 750,
+   "status": "ok",
+   "factor_of_safety": 0.994775390625,
+   "bracket": [
+    0.99345703125,
+    0.99609375
+   ],
+   "trace": [
+    {
+     "srf": 0.3,
+     "stable": true,
+     "iterations": 1,
+     "max_yield": -8.022667260217201,
+     "max_displacement": 0.01702134239476175
+    },
+    {
+     "srf": 3.0,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 28.06551972440133,
+     "max_displacement": 2.4168970266703833
+    },
+    {
+     "srf": 1.65,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 12.46237552402461,
+     "max_displacement": 0.8641342726991214
+    },
+    {
+     "srf": 0.975,
+     "stable": true,
+     "iterations": 140,
+     "max_yield": 0.008703053041210662,
+     "max_displacement": 0.019216249256395698
+    },
+    {
+     "srf": 1.3125,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 5.636512959003442,
+     "max_displacement": 0.31613810444955986
+    },
+    {
+     "srf": 1.14375,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 1.9918769020523803,
+     "max_displacement": 0.09893648555858536
+    },
+    {
+     "srf": 1.059375,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 0.9648293603837965,
+     "max_displacement": 0.033957226839915915
+    },
+    {
+     "srf": 1.017187,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 0.04977356118392384,
+     "max_displacement": 0.0204346554693159
+    },
+    {
+     "srf": 0.996094,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 0.02288681409910076,
+     "max_displacement": 0.01967680415392541
+    },
+    {
+     "srf": 0.985547,
+     "stable": true,
+     "iterations": 200,
+     "max_yield": 0.008906760278932335,
+     "max_displacement": 0.019413569412531074
+    },
+    {
+     "srf": 0.99082,
+     "stable": true,
+     "iterations": 272,
+     "max_yield": 0.008952045151416232,
+     "max_displacement": 0.01952228581566632
+    },
+    {
+     "srf": 0.993457,
+     "stable": true,
+     "iterations": 419,
+     "max_yield": 0.008990054510847223,
+     "max_displacement": 0.01958431293585902
+    }
+   ],
+   "nails": [],
+   "n_solves": 9459,
+   "wall_time_s": 76.3
+  },
+  {
+   "mesh": [
+    100,
+    30
+   ],
+   "elements": 3000,
+   "status": "ok",
+   "factor_of_safety": 0.9789550781249999,
+   "bracket": [
+    0.9776367187499999,
+    0.9802734375
+   ],
+   "trace": [
+    {
+     "srf": 0.3,
+     "stable": true,
+     "iterations": 1,
+     "max_yield": -5.900265613091149,
+     "max_displacement": 0.017021033872908025
+    },
+    {
+     "srf": 3.0,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 32.522724193500785,
+     "max_displacement": 2.416381489252032
+    },
+    {
+     "srf": 1.65,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 14.421021403908272,
+     "max_displacement": 0.8610126616061023
+    },
+    {
+     "srf": 0.975,
+     "stable": true,
+     "iterations": 342,
+     "max_yield": 0.008941775049890577,
+     "max_displacement": 0.019249309076959587
+    },
+    {
+     "srf": 1.3125,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 6.540571490782422,
+     "max_displacement": 0.31518999181628465
+    },
+    {
+     "srf": 1.14375,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 2.25957544217327,
+     "max_displacement": 0.09904190519296399
+    },
+    {
+     "srf": 1.059375,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 1.0494505014047002,
+     "max_displacement": 0.03592368710107781
+    },
+    {
+     "srf": 1.017187,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 0.3971913502513682,
+     "max_displacement": 0.02148486105328916
+    },
+    {
+     "srf": 0.996094,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 0.158825560185214,
+     "max_displacement": 0.019804529281326547
+    },
+    {
+     "srf": 0.985547,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 0.1817507094158599,
+     "max_displacement": 0.019544488392716018
+    },
+    {
+     "srf": 0.980273,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 0.018563499889518997,
+     "max_displacement": 0.019372769061723343
+    },
+    {
+     "srf": 0.977637,
+     "stable": true,
+     "iterations": 482,
+     "max_yield": 0.008990846273889908,
+     "max_displacement": 0.01930340602410523
+    }
+   ],
+   "nails": [],
+   "n_solves": 11317,
+   "wall_time_s": 356.8
+  },
+  {
+   "mesh": [
+    200,
+    60
+   ],
+   "elements": 12000,
+   "status": "ok",
+   "factor_of_safety": 0.9631347656249999,
+   "bracket": [
+    0.9618164062499999,
+    0.9644531249999999
+   ],
+   "trace": [
+    {
+     "srf": 0.3,
+     "stable": true,
+     "iterations": 1,
+     "max_yield": -4.823277922718831,
+     "max_displacement": 0.017020808282103218
+    },
+    {
+     "srf": 3.0,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 37.811396704569304,
+     "max_displacement": 2.4152958541566893
+    },
+    {
+     "srf": 1.65,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 16.753217004001492,
+     "max_displacement": 0.8604559274786704
+    },
+    {
+     "srf": 0.975,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 0.26862509010457236,
+     "max_displacement": 0.019376057251152295
+    },
+    {
+     "srf": 0.6375,
+     "stable": true,
+     "iterations": 37,
+     "max_yield": 0.008580936931835481,
+     "max_displacement": 0.01702092528779051
+    },
+    {
+     "srf": 0.80625,
+     "stable": true,
+     "iterations": 68,
+     "max_yield": 0.008810181960263286,
+     "max_displacement": 0.017017520144628897
+    },
+    {
+     "srf": 0.890625,
+     "stable": true,
+     "iterations": 122,
+     "max_yield": 0.00898418588682759,
+     "max_displacement": 0.0179565041464721
+    },
+    {
+     "srf": 0.932813,
+     "stable": true,
+     "iterations": 175,
+     "max_yield": 0.008971151153286172,
+     "max_displacement": 0.018569142804152935
+    },
+    {
+     "srf": 0.953906,
+     "stable": true,
+     "iterations": 312,
+     "max_yield": 0.008974315719343373,
+     "max_displacement": 0.018901271460000844
+    },
+    {
+     "srf": 0.964453,
+     "stable": false,
+     "iterations": 1000,
+     "max_yield": 0.08102550317644885,
+     "max_displacement": 0.019100001146412415
+    },
+    {
+     "srf": 0.95918,
+     "stable": true,
+     "iterations": 444,
+     "max_yield": 0.008982878436210928,
+     "max_displacement": 0.018990445365977326
+    },
+    {
+     "srf": 0.961816,
+     "stable": true,
+     "iterations": 675,
+     "max_yield": 0.008987092772742677,
+     "max_displacement": 0.019038989303758223
+    }
+   ],
+   "nails": [],
+   "n_solves": 7514,
+   "wall_time_s": 1134.5
+  }
+ ],
+ "nails": [],
+ "settings": {
+  "viscoplastic_step": 2.029158398817421e-05,
+  "max_iterations": 1000,
+  "tolerance": 0.005,
+  "bond_stiffness": 100000.0,
+  "element": "q4_bbar",
+  "displacement_limit": 1.0,
+  "lower": 0.3,
+  "max_steps": 14,
+  "upper": 3.0
+ },
+ "warnings": [
+  "the factor of safety changes by 0.032 between meshes (more than twice the bisection tolerance): refine the mesh further before relying on it"
+ ],
+ "limitations": [
+  "one homogeneous Mohr-Coulomb soil; no layers",
+  "pore pressure only by the ratio ru; no water table or seepage",
+  "no external or seismic loads; gravity only, single stage (no excavation sequence)",
+  "fixed base and vertical rollers on both sides",
+  "nail tensile capacity is checked after the analysis, not enforced in the FE model"
+ ],
+ "figure": "figures/vp001.png"
+}

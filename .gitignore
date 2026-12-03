@@ -4,4 +4,6 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-*.json
+# run outputs in the top folder (verification results are kept)
+/*.json
+/*.png

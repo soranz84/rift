@@ -178,7 +178,11 @@ def _shape_functions() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 class QuadField:
     """Pre-computed B matrices, Jacobians and weights for all elements."""
 
-    def __init__(self, mesh: QuadMesh) -> None:
+    def __init__(self, mesh: QuadMesh, bbar: bool = True) -> None:
+        """``bbar=True``: mean-dilatation B-bar (Hughes 1980).  The volumetric
+        strain is replaced by its element average, which removes the volumetric
+        locking of fully integrated Q4 elements under (nearly) isochoric plastic
+        flow, e.g. Mohr-Coulomb with dilation angle 0."""
         _, dN_dxi, dN_deta = _shape_functions()
         coords = mesh.nodes[mesh.elements]  # (nel, 4, 2)
         # Jacobian per (element, gp)
@@ -220,6 +224,16 @@ class QuadField:
         self.x_gp = np.einsum("g n, e n -> e g", N, coords[:, :, 0])
         self.y_gp = np.einsum("g n, e n -> e g", N, coords[:, :, 1])
 
+        if bbar:
+            # plane strain: eps_vol = eps_x + eps_y; replace its B row (b = B_x + B_y)
+            # at each Gauss point by the area-weighted element mean, half in each row
+            w = detJ * _GW[None, :]
+            b = B[:, :, 0, :] + B[:, :, 1, :]                            # (nel, gp, 8)
+            b_mean = np.einsum("e g j,e g -> e j", b, w) / w.sum(axis=1)[:, None]
+            corr = 0.5 * (b_mean[:, None, :] - b)
+            B[:, :, 0, :] += corr
+            B[:, :, 1, :] += corr
+        self.bbar = bool(bbar)
         self.B = B
         self.detJ = detJ
         self.weight = detJ * _GW[None, :]
@@ -279,8 +293,10 @@ class SSRAnalysis:
         nails=None,
         bond_stiffness: float = 1.0e5,
         disp_tol: float = 1.0e-4,
+        tensile_strength: float | None = None,
     ) -> None:
         self.mesh = mesh
+        self.tensile_strength = tensile_strength
         self.nails = nails
         self.bond_stiffness = float(bond_stiffness)
         self.field = field_
@@ -390,6 +406,15 @@ class SSRAnalysis:
         fy = -self.soil.gamma * integral * np.where(self.active, 1.0, 0.0)[:, None]
         f = np.zeros(self.n_dof)
         np.add.at(f, self.mesh.dofs()[:, 1::2].ravel(), fy.ravel())
+        if self.u_gp is not None:
+            # Effective-stress formulation: the stresses the solver computes (D eps) are
+            # effective stresses, and the pore pressure acts on the skeleton as a load.
+            # Tension positive: sigma_total = sigma' - m u, so equilibrium
+            # int B^T sigma_total = f_gravity becomes int B^T sigma' = f_gravity + int B^T m u.
+            u = self.u_gp.reshape(self.field.weight.shape) * self.active[:, None]
+            Bm = self.field.B[:, :, 0, :] + self.field.B[:, :, 1, :]      # B^T m, (nel, gp, 8)
+            fe = np.einsum("e g j,e g,e g -> e j", Bm, u, self.field.weight)
+            np.add.at(f, self.mesh.dofs().ravel(), fe.ravel())
         self.f_ext = f
 
     def _setup_bc(self) -> None:
@@ -455,6 +480,26 @@ class SSRAnalysis:
         flow[:, 2] = dq_dtxy
         return F, flow
 
+    def _tension(self, sigma: np.ndarray, c: np.ndarray, tan_phi: float):
+        """Rankine cutoff F_t = sigma_1 - t and its (associated) gradient, or (None, None)."""
+        t = np.full(sigma.shape[0], np.inf)
+        if tan_phi > 0:
+            t = np.asarray(c, float) / tan_phi * np.ones(sigma.shape[0])
+        if self.tensile_strength is not None:
+            t = np.minimum(t, self.tensile_strength)
+        if not np.isfinite(t).any():
+            return None, None
+        sx, sy, txy = sigma[:, 0], sigma[:, 1], sigma[:, 2]
+        d = 0.5 * (sx - sy)
+        q = np.sqrt(d * d + txy * txy)
+        qs = np.maximum(q, 1e-9)
+        Ft = np.where(np.isfinite(t), 0.5 * (sx + sy) + q - np.where(np.isfinite(t), t, 0.0), -np.inf)
+        flow = np.empty_like(sigma)
+        flow[:, 0] = 0.5 + d / (2 * qs)
+        flow[:, 1] = 0.5 - d / (2 * qs)
+        flow[:, 2] = txy / qs
+        return Ft, flow
+
     def _strains(self, u: np.ndarray) -> np.ndarray:
         ue = u[self.mesh.dofs()]  # (nel, 8)
         return np.einsum("e g i j,e j -> e g i", self.field.B, ue)
@@ -484,12 +529,22 @@ class SSRAnalysis:
         c_gp = np.repeat(c, 4)
 
         u = np.zeros(self.n_dof) if u0 is None else u0.copy()
+        if u0 is None and self.nail_system is not None:
+            # a fresh solve starts from zero displacement, so it must also start from
+            # zero plastic bond slip; otherwise each trial factor inherits the slip
+            # accumulated by the previous one and the result depends on the bisection path
+            from .interface import BondState
+            self.bond = BondState(self.nails)
         self.u_current = u
         self._fix(u)
         # elastic predictor: apply gravity before the viscoplastic loop, otherwise
         # the first iteration sees a zero stress state, which is trivially inside
         # the yield surface and the solve "converges" without any load
         u = u + self._solve(self.f_ext, u)
+        # A trial diverges when the displacement grows by disp_limit beyond the elastic
+        # response.  An absolute limit wrongly fails soft soils, whose elastic settlement
+        # under gravity alone can exceed it (E = 5000 kPa: about 1 m for a 15 m section).
+        div_limit = self.disp_limit + float(np.max(np.abs(u)))
         eps_vp = np.zeros((self.mesh.n_elements, 4, 3))
         bond_excess = 0.0
         B, D = self.field.B, self.D
@@ -502,7 +557,18 @@ class SSRAnalysis:
             eps_el = eps - eps_vp
             sigma = np.einsum("ij,e g j -> e g i", D, eps_el)
             flat = sigma.reshape(-1, 3)
-            F, flow = self._yield_and_gradient(flat, c_gp, tan_phi, tan_psi, self.u_gp)
+            # sigma is already effective (pore pressure enters through f_ext)
+            F, flow = self._yield_and_gradient(flat, c_gp, tan_phi, tan_psi)
+            # Tension cutoff (Rankine, associated): sigma_1 <= t.  With psi = 0 the
+            # Mohr-Coulomb flow is isochoric and cannot relieve a mean tension beyond the
+            # apex, so such points never return and every trial factor looks unstable.
+            # Default t = apex c/tan(phi) of the reduced strengths: for phi <= 45 deg this
+            # removes no state that Mohr-Coulomb admits.
+            Ft, flow_t = self._tension(flat, c_gp, tan_phi)
+            F_mc = F * np.repeat(self.active, 4)
+            if Ft is not None:
+                Ft = Ft * np.repeat(self.active, 4)
+                F = np.maximum(F, Ft)
             F = F.reshape(sigma.shape[:2]) * self.active[:, None]
             # the convergence measure is the *positive* part of the yield function
             # (a stress overshoot); F is strongly negative inside the yield surface
@@ -526,8 +592,10 @@ class SSRAnalysis:
                 )
 
             self.u_current = u
-            positive = np.maximum(F, 0.0).reshape(-1)
+            positive = np.maximum(F_mc, 0.0)
             d_eps = self.vp_mu * positive[:, None] * flow
+            if Ft is not None:
+                d_eps = d_eps + self.vp_mu * np.maximum(Ft, 0.0)[:, None] * flow_t
             eps_vp += d_eps.reshape(eps_vp.shape)
             self.eps_vp_last = eps_vp
             eps_el = eps - eps_vp
@@ -546,7 +614,7 @@ class SSRAnalysis:
                     {"iter": it, "max_yield": max_yield, "bond_excess": bond_excess,
                      "max_disp": float(np.max(np.abs(u)))}
                 )
-            if float(np.max(np.abs(u))) > self.disp_limit:
+            if float(np.max(np.abs(u))) > div_limit:
                 history.append(
                     {"iter": it, "max_yield": max_yield,
                      "max_disp": float(np.max(np.abs(u))), "diverged": True}

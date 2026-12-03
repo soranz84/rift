@@ -1,0 +1,14 @@
+# Homogeneous 2:1 slope, 10 m high, on a 5 m foundation layer above a firm
+# base: the bare slope of brink's nail-design case (examples there:
+# nail_design_case.yaml) with c' = 10 kPa and no pore pressure.
+rift: "0.1"
+title: 2:1 slope, H = 10 m, c' = 10 kPa, phi' = 22 deg
+units: SI
+geometry:
+  ground_surface: [[-30, 10], [0, 10], [20, 0], [45, 0]]
+  base_y: -5
+materials:
+  soil: {unit_weight: 20, cohesion: 10, friction_angle: 22}
+analysis:
+  meshes: [[50, 15], [100, 30]]
+  srf: {lower: 0.5, upper: 3.0, tolerance: 0.01}

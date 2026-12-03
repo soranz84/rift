@@ -1,0 +1,23 @@
+# The nail-design case of brink (brink/examples/nail_design_case.yaml) in rift's
+# format: 2:1 slope, H = 10 m, c' = 4 kPa, phi' = 22 deg, ru = 0.25, firm base
+# 5 m below the toe, four nail rows at 15 deg, 1.5 m apart out of plane, 8 m long.
+# Design capacities per nail: tensile 349.7 kN (32 mm, 500 MPa / 1.15),
+# pull-out 31.4 kN/m (150 kPa / 1.5 on a 100 mm hole).
+rift: "0.1"
+title: Nailed 2:1 slope (brink nail-design case)
+units: SI
+geometry:
+  ground_surface: [[-30, 10], [0, 10], [20, 0], [45, 0]]
+  base_y: -5
+materials:
+  soil: {unit_weight: 20, cohesion: 4, friction_angle: 22}
+water:
+  ru: 0.25
+supports:
+  - {type: soil_nail, name: upper,  head: [3, 8.5],  inclination: 15, length: 8, spacing: 1.5, bond_strength: 31.4, tensile_capacity: 349.7, bar_diameter: 32}
+  - {type: soil_nail, name: middle, head: [8, 6],    inclination: 15, length: 8, spacing: 1.5, bond_strength: 31.4, tensile_capacity: 349.7, bar_diameter: 32}
+  - {type: soil_nail, name: lower,  head: [13, 3.5], inclination: 15, length: 8, spacing: 1.5, bond_strength: 31.4, tensile_capacity: 349.7, bar_diameter: 32}
+  - {type: soil_nail, name: toe,    head: [18, 1],   inclination: 15, length: 8, spacing: 1.5, bond_strength: 31.4, tensile_capacity: 349.7, bar_diameter: 32}
+analysis:
+  meshes: [[50, 15], [100, 30]]
+  srf: {lower: 0.3, upper: 2.5, tolerance: 0.01}
