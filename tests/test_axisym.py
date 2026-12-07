@@ -71,3 +71,18 @@ def test_flow_is_dissipative():
     D = 1.0 - 2.0 * flow[:, 0]
     eta = 150.0 / 150.0
     assert np.all(eta + D >= -1e-9)
+
+
+def test_perfect_plastic_tangent():
+    """The perfect-plastic tangent is finite and has the right shape."""
+    mesh = AxisymMesh(0.0, 0.025, 0.0, 0.05, 2, 4)
+    field = AxisymField(mesh)
+    sand = dict(Mc=1.38, k=0.26, Dr_c_100=0.35, beta=0.064,
+                e_max=0.90, e_min=0.50,
+                flow_coef=[3.0, -2.0, -2.0, 1.0, -1.0])
+    ana = AxisymTriax(mesh, field, sand, E=30e3, nu=0.3, Dr0=0.5,
+                      sigma3=100.0, vp_mu=2e-5, vp_max_iter=50, vp_tol=0.1)
+    ana.solve(0.01)
+    Dep = ana.tangent()
+    assert Dep.shape == (ana.n_gp, 4, 4)
+    assert np.all(np.isfinite(Dep))

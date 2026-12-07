@@ -252,6 +252,23 @@ class AxisymTriax:
         flow[:, 3] = 0.0
         return F, flow
 
+    def tangent(self, sigma=None):
+        """Perfect-plastic tangent at the current stress.
+
+        D_ep = D - (D n)(n^T D) / (n^T D n), with n the flow direction.
+        This is the tangent of the perfectly plastic branch at fixed state; it
+        is not the algorithmic tangent of the coupled state update and is not
+        yet used in a Newton global solve.
+        """
+        sig = (self.sigma if sigma is None else sigma).reshape(-1, 4)
+        F, flow = self._point(sig)
+        n = flow
+        D = self.D
+        Dn = np.einsum("ij,gj->gi", D, n)
+        den = np.einsum("gi,gi->g", Dn, n)
+        D_ep = D[None, :, :] - np.einsum("gi,gj->gij", Dn, Dn) / den[:, None, None]
+        return np.where(F[:, None, None] <= 0.0, D[None, :, :], D_ep)
+
     # -- solve ---------------------------------------------------------
     def solve(self, eps_a: float, state=None):
         u = self.u.copy()
