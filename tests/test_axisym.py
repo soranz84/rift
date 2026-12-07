@@ -1,0 +1,41 @@
+"""Tests for the axisymmetric Q4 triaxial element."""
+import numpy as np
+
+from rift.axisym import AxisymField, AxisymMesh, AxisymTriax, axisym_D
+
+
+def test_axisym_D_symmetric_positive():
+    D = axisym_D(30e3, 0.3)
+    assert np.allclose(D, D.T)
+    assert np.all(np.linalg.eigvalsh(D) > 0)
+
+
+def test_uniform_strain_reconstruction():
+    mesh = AxisymMesh(0.01, 0.02, 0.0, 0.1, 1, 1)
+    field = AxisymField(mesh)
+    a, b = 0.004, -0.010
+    u = np.zeros(mesh.n_dof)
+    for n, (r, z) in enumerate(mesh.nodes):
+        u[2 * n] = a * r
+        u[2 * n + 1] = b * z
+    eps = np.einsum("e g i j,e j -> e g i", field.B, u[mesh.dofs()])
+    assert np.allclose(eps[:, :, 0], a)
+    assert np.allclose(eps[:, :, 1], b)
+    assert np.allclose(eps[:, :, 2], a)   # eps_theta = u_r / r
+    assert np.allclose(eps[:, :, 3], 0.0)
+
+
+def test_drained_triax_keeps_radial_and_hoop_equal():
+    mesh = AxisymMesh(0.0, 0.025, 0.0, 0.05, 3, 8)
+    field = AxisymField(mesh)
+    sand = {"Mc": 1.367, "k": 0.273, "Dr_c_100": 0.352, "beta": 0.064,
+            "e_max": 0.90, "e_min": 0.50,
+            "flow_coef": [0.5, -0.5, 0.0, 0.0, 0.0]}
+    ana = AxisymTriax(mesh, field, sand, E=30e3, nu=0.3, Dr0=0.5,
+                      sigma3=100.0, vp_mu=2e-5, vp_max_iter=500, vp_tol=0.1)
+    ok, _ = ana.solve(0.01)
+    assert ok
+    sig = ana.sigma.reshape(-1, 4)
+    assert np.max(np.abs(sig[:, 0] - sig[:, 2])) < 1e-6
+    q, ev = ana.measures()
+    assert q > 0.0

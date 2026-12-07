@@ -19,6 +19,10 @@ checked by both methods.
 - Strength reduction (`c/F`, `tan φ/F`) with an explicit bisection bracket. The
   answer is reported only if the lower bound is stable and the upper bound unstable.
 - Soil nails as embedded bars with an elastic–plastic bond.
+- Axisymmetric Q4 triaxial element (`rift.axisym`): a research feature for
+  drained triaxial tests with `sigma_r = sigma_theta = sigma_3`, used to
+  validate constitutive models against axisymmetric laboratory data. It is
+  separate from the plane-strain slope driver.
 
 ## Install
 
