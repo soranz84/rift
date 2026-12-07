@@ -115,3 +115,20 @@ def test_tangent_is_consistent():
     lhs = np.einsum("ij,gj->gi", ana.D,
                     base - ana.vp_mu * np.einsum("gij,gj->gi", A, ds))
     assert np.allclose(lhs, ds, atol=1e-10)
+
+
+def test_global_algorithmic_tangent():
+    """The global tangent is finite and has the right shape."""
+    mesh = AxisymMesh(0.0, 0.025, 0.0, 0.05, 2, 4)
+    field = AxisymField(mesh)
+    sand = dict(Mc=1.38, k=0.26, Dr_c_100=0.35, beta=0.064,
+                e_max=0.90, e_min=0.50,
+                flow_coef=[0.5, -0.5, 0.0, 0.0, 0.0])
+    ana = AxisymTriax(mesh, field, sand, E=30e3, nu=0.3, Dr0=0.5,
+                      sigma3=100.0, vp_mu=2e-5, vp_max_iter=200, vp_tol=0.1)
+    ok, _ = ana.solve(0.005)
+    assert ok
+    K = ana.tangent_global(h=1e-6)
+    assert K.shape == (mesh.n_dof, mesh.n_dof)
+    assert np.all(np.isfinite(K))
+    assert np.max(np.abs(K)) > 0.0

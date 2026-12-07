@@ -291,16 +291,9 @@ class AxisymTriax:
         return np.where(F[:, None, None] <= 0.0, D[None, :, :], X)
 
     # -- solve ---------------------------------------------------------
-    def solve(self, eps_a: float, state=None):
-        u = self.u.copy()
-        if state is None:
-            self.evp_vol = np.zeros(self.n_gp)
-            self.s_gp = np.zeros(self.n_gp)
-            self.eps_vp = np.zeros((self.mesh.n_elements, 4, 4))
-        else:
-            self.eps_vp, self.evp_vol, self.s_gp = [np.array(x, float).copy() for x in state]
-        u[self.top] = self.u_top0 - eps_a * (self.mesh.z1 - self.mesh.z0)
-        # elastic predictor including the prescribed displacement
+    def _return(self, u, state):
+        """Viscoplastic return from a given displacement and committed state."""
+        self.eps_vp, self.evp_vol, self.s_gp = [np.array(x, float).copy() for x in state]
         sig = self._stress(u)
         residual = self.f_ext - self._internal(sig, u)
         u = u + self._solve(residual)
@@ -310,9 +303,7 @@ class AxisymTriax:
             F, flow = self._point(flat)
             F = F.reshape(sig.shape[:2])
             if float(np.max(F)) <= self.vp_tol:
-                self.u = u; self.sigma = sig
-                self.state = (self.eps_vp.copy(), self.evp_vol.copy(), self.s_gp.copy())
-                return True, it + 1
+                return True, u, sig, it + 1
             d_eps = self.vp_mu * np.maximum(F, 0.0)[:, :, None] * flow.reshape(
                 self.mesh.n_elements, 4, 4)
             self.eps_vp += d_eps
@@ -322,9 +313,63 @@ class AxisymTriax:
             sig = self._stress(u)
             residual = self.f_ext - self._internal(sig, u)
             u = u + self._solve(residual)
+        return False, u, sig, self.vp_max_iter
+
+    def solve(self, eps_a: float, state=None):
+        u = self.u.copy()
+        if state is None:
+            state = (np.zeros((self.mesh.n_elements, 4, 4)),
+                     np.zeros(self.n_gp), np.zeros(self.n_gp))
+        u[self.top] = self.u_top0 - eps_a * (self.mesh.z1 - self.mesh.z0)
+        ok, u, sig, it = self._return(u, state)
         self.u = u; self.sigma = sig
         self.state = (self.eps_vp.copy(), self.evp_vol.copy(), self.s_gp.copy())
-        return False, self.vp_max_iter
+        return ok, it
+
+    def tangent_global(self, h=1e-6):
+        """Numerical algorithmic tangent of the coupled state update.
+
+        Perturbs each free displacement, re-runs the same viscoplastic return
+        from the committed state, and differences the residual.  The result is
+        the full structural tangent, not an elastic predictor.
+        """
+        state0 = self.state
+        u0 = self.u.copy()
+        R0 = self.f_ext - self._internal(self.sigma, u0)
+        n = self.mesh.n_dof
+        K = np.zeros((n, n))
+        for j in self._free_idx:
+            up = u0.copy(); up[j] += h
+            ok, _, sig, _ = self._return(up, state0)
+            if not ok:
+                continue
+            Rp = self.f_ext - self._internal(sig, up)
+            K[:, j] = -(Rp - R0) / h
+        self.eps_vp, self.evp_vol, self.s_gp = [np.array(x, float).copy() for x in state0]
+        self.u = u0
+        self.sigma = self._stress(u0)
+        return K
+
+    def newton_solve(self, eps_a, max_iter=6, h=1e-6):
+        """Global Newton correction using the numerical algorithmic tangent."""
+        state0 = self.state
+        u = self.u.copy()
+        u[self.top] = self.u_top0 - eps_a * (self.mesh.z1 - self.mesh.z0)
+        for it in range(max_iter):
+            ok, u, sig, _ = self._return(u, state0)
+            self.u = u; self.sigma = sig
+            self.eps_vp, self.evp_vol, self.s_gp = [np.array(x, float).copy() for x in state0]
+            R = self.f_ext - self._internal(sig, u)
+            nrm = float(np.linalg.norm(R[self._free_idx]))
+            if nrm < 1e-6:
+                self.state = (self.eps_vp.copy(), self.evp_vol.copy(), self.s_gp.copy())
+                return True, it, nrm
+            K = self.tangent_global(h=h)
+            du = np.zeros_like(u)
+            sub = K[np.ix_(self._free_idx, self._free_idx)]
+            du[self._free_idx] = np.linalg.solve(sub, R[self._free_idx])
+            u += du
+        return False, max_iter, nrm
 
     def _stress(self, u):
         eps = np.einsum("e g i j,e j -> e g i", self.field.B, u[self.mesh.dofs()])
