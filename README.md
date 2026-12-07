@@ -21,8 +21,9 @@ checked by both methods.
 - Soil nails as embedded bars with an elastic–plastic bond.
 - Axisymmetric Q4 triaxial element (`rift.axisym`): a research feature for
   drained triaxial tests with `sigma_r = sigma_theta = sigma_3`, used to
-  validate constitutive models against axisymmetric laboratory data. It is
-  separate from the plane-strain slope driver.
+  validate constitutive models against axisymmetric laboratory data. It is a
+  triaxial element: the flow rule has no r-z plastic shear, so it does not
+  model shear bands. It is separate from the plane-strain slope driver.
 
 ## Install
 
