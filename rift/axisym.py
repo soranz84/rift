@@ -115,7 +115,8 @@ class AxisymTriax:
     def __init__(self, mesh: AxisymMesh, field: AxisymField, sand: dict,
                  E: float = 30e3, nu: float = 0.3, Dr0: float = 0.5,
                  sigma3: float = 100.0, vp_mu: float = 2e-5,
-                 vp_max_iter: int = 2000, vp_tol: float = 0.02):
+                 vp_max_iter: int = 2000, vp_tol: float = 0.02,
+                 consolidate: bool = True):
         self.mesh = mesh
         self.field = field
         self.sand = sand
@@ -138,6 +139,10 @@ class AxisymTriax:
         self._setup_bc()
         self._assemble()
         self._confining()
+        self.u_top0 = self.u[self.top].copy()
+        self.ev0 = 0.0
+        if consolidate:
+            self.consolidate()
 
     # -- boundary conditions and loads --------------------------------
     def _setup_bc(self):
@@ -181,6 +186,41 @@ class AxisymTriax:
             area = 2.0 * np.pi * mesh.r1 * trib
             self.f_ext[2 * n] -= self.sigma3 * area  # inward radial traction
 
+    def _top_weights(self):
+        mesh = self.mesh
+        top = np.flatnonzero(np.isclose(mesh.nodes[:, 1], mesh.z1))
+        r = mesh.nodes[top, 0]
+        order = np.argsort(r)
+        rs = r[order]
+        w = np.zeros_like(rs)
+        if len(rs) > 1:
+            w[0] = 0.5 * (rs[1] - rs[0])
+            w[-1] = 0.5 * (rs[-1] - rs[-2])
+            if len(rs) > 2:
+                w[1:-1] = 0.5 * (rs[2:] - rs[:-2])
+        w = 2.0 * np.pi * rs * w
+        out = np.zeros_like(r)
+        out[order] = w
+        return top, out
+
+    def consolidate(self):
+        """Isotropic consolidation: sigma_r = sigma_z = sigma_theta = sigma3."""
+        f = self.f_ext.copy()
+        top, w = self._top_weights()
+        f[2 * top + 1] -= self.sigma3 * w
+        free = self.free.copy()
+        free[self.top] = True
+        idx = np.flatnonzero(free)
+        lu = splu(self.K[idx][:, idx].tocsc())
+        u = np.zeros_like(self.u)
+        u[idx] = lu.solve(f[idx])
+        self.u = u
+        self.sigma = self._stress(u)
+        self.u_top0 = u[self.top].copy()
+        eps = np.einsum("e g i j,e j -> e g i", self.field.B, u[self.mesh.dofs()])
+        self.ev0 = -float(np.mean(eps[:, :, 0] + eps[:, :, 1] + eps[:, :, 2]))
+        self.consolidated = True
+
     # -- constitutive point update ------------------------------------
     def _point(self, sigma):
         s = self.sand
@@ -220,7 +260,7 @@ class AxisymTriax:
             self.eps_vp = np.zeros((self.mesh.n_elements, 4, 4))
         else:
             self.eps_vp, self.evp_vol, self.s_gp = [np.array(x, float).copy() for x in state]
-        u[self.top] = -eps_a * (self.mesh.z1 - self.mesh.z0)
+        u[self.top] = self.u_top0 - eps_a * (self.mesh.z1 - self.mesh.z0)
         # elastic predictor including the prescribed displacement
         sig = self._stress(u)
         residual = self.f_ext - self._internal(sig, u)
@@ -269,7 +309,7 @@ class AxisymTriax:
 
     def measures(self):
         eps = np.einsum("e g i j,e j -> e g i", self.field.B, self.u[self.mesh.dofs()])
-        ev = -float(np.mean(eps[:, :, 0] + eps[:, :, 1] + eps[:, :, 2]))
+        ev = -float(np.mean(eps[:, :, 0] + eps[:, :, 1] + eps[:, :, 2])) - self.ev0
         area = math.pi * self.mesh.r1 ** 2
         q = self.reaction() / area - self.sigma3
         return q, ev
