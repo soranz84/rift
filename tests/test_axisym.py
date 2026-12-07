@@ -66,7 +66,7 @@ def test_flow_is_dissipative():
                 flow_coef=[3.0, -2.0, -2.0, 1.0, -1.0])
     ana = AxisymTriax(mesh, field, sand, E=30e3, nu=0.3, Dr0=0.5,
                       sigma3=100.0, vp_mu=2e-5, vp_max_iter=50, vp_tol=0.1)
-    sigma = np.tile([-100.0, -250.0, -100.0, 0.0], (ana.n_gp, 1))
+    sigma = np.tile([-100.0, -400.0, -100.0, 0.0], (ana.n_gp, 1))
     F, flow = ana._point(sigma)
     D = 1.0 - 2.0 * flow[:, 0]
     eta = 150.0 / 150.0
@@ -86,3 +86,32 @@ def test_perfect_plastic_tangent():
     Dep = ana.tangent()
     assert Dep.shape == (ana.n_gp, 4, 4)
     assert np.all(np.isfinite(Dep))
+
+
+def test_tangent_is_consistent():
+    """D_vp solves the linearised Perzyna stress-rate equation."""
+    mesh = AxisymMesh(0.0, 0.025, 0.0, 0.05, 2, 4)
+    field = AxisymField(mesh)
+    sand = dict(Mc=1.38, k=0.26, Dr_c_100=0.35, beta=0.064,
+                e_max=0.90, e_min=0.50,
+                flow_coef=[3.0, -2.0, -2.0, 1.0, -1.0])
+    ana = AxisymTriax(mesh, field, sand, E=30e3, nu=0.3, Dr0=0.5,
+                      sigma3=100.0, vp_mu=2e-5, vp_max_iter=50, vp_tol=0.1)
+    sigma = np.tile([-100.0, -400.0, -100.0, 0.0], (ana.n_gp, 1))
+    Dvp = ana.tangent(sigma)
+    de = np.array([1e-6, 0.0, 0.0, 0.0])
+    F, n = ana._point(sigma)
+    base = de - ana.vp_mu * F[:, None] * n
+    ds = np.einsum("gij,gj->gi", Dvp, base)
+    h = 1e-4
+    dF = np.empty((ana.n_gp, 4)); dn = np.empty((ana.n_gp, 4, 4))
+    for j in range(4):
+        sp = sigma.copy(); sm = sigma.copy()
+        sp[:, j] += h; sm[:, j] -= h
+        Fp, np_ = ana._point(sp); Fm, nm = ana._point(sm)
+        dF[:, j] = (Fp - Fm) / (2 * h)
+        dn[:, :, j] = (np_ - nm) / (2 * h)
+    A = np.einsum("gi,gj->gij", n, dF) + F[:, None, None] * dn
+    lhs = np.einsum("ij,gj->gi", ana.D,
+                    base - ana.vp_mu * np.einsum("gij,gj->gi", A, ds))
+    assert np.allclose(lhs, ds, atol=1e-10)
