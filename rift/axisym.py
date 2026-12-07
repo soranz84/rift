@@ -239,6 +239,7 @@ class AxisymTriax:
         ss = np.maximum(self.s_gp, 0.0)
         D = (a + b * eta + c1 * np.exp(-ss / 0.01)
              + c2 * np.exp(-ss / 0.05) + c3 * np.exp(-ss / 0.20))
+        D = np.maximum(D, -eta + 1e-6)
         D = np.clip(D, -0.8, 0.8)
         F = q - M * p_c
         flow = np.empty_like(sigma)
