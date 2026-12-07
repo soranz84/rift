@@ -9,6 +9,9 @@ state-dependent sand law of the paper (hierarchical CSL, peak envelope,
 calibrated transient flow).
 
 It is a *feature branch* module: it does not change rift's plane-strain path.
+The flow rule is triaxial: the r-z plastic shear component is zero by
+construction, so this element cannot represent a shear band.  Use the
+plane-strain path for localization tests.
 """
 from __future__ import annotations
 
