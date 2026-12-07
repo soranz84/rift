@@ -252,22 +252,43 @@ class AxisymTriax:
         flow[:, 3] = 0.0
         return F, flow
 
-    def tangent(self, sigma=None):
-        """Perfect-plastic tangent at the current stress.
+    def tangent(self, sigma=None, mu=None, h=1e-4):
+        """Consistent tangent of the Perzyna stress update at frozen state.
 
-        D_ep = D - (D n)(n^T D) / (n^T D n), with n the flow direction.
-        This is the tangent of the perfectly plastic branch at fixed state; it
-        is not the algorithmic tangent of the coupled state update and is not
-        yet used in a Newton global solve.
+        Linearising  dsig = D (deps - mu F n)  gives
+
+            D_vp = [I + mu D A]^{-1} D,
+            A    = n (dF/dsig) + F (dn/dsig),
+
+        with the derivatives evaluated by central differences.  State
+        evolution (void ratio, accumulated plastic strain) is frozen, so this
+        is not the algorithmic tangent of the coupled state update; it is the
+        consistent tangent of the viscoplastic stress update.
         """
         sig = (self.sigma if sigma is None else sigma).reshape(-1, 4)
-        F, flow = self._point(sig)
-        n = flow
+        mu = self.vp_mu if mu is None else float(mu)
+        F, n = self._point(sig)
+        g = sig.shape[0]
+        dF = np.empty((g, 4))
+        dn = np.empty((g, 4, 4))
+        for j in range(4):
+            sp = sig.copy(); sm = sig.copy()
+            sp[:, j] += h; sm[:, j] -= h
+            Fp, np_ = self._point(sp)
+            Fm, nm = self._point(sm)
+            dF[:, j] = (Fp - Fm) / (2.0 * h)
+            dn[:, :, j] = (np_ - nm) / (2.0 * h)
+        A = np.einsum("gi,gj->gij", n, dF) + F[:, None, None] * dn
         D = self.D
-        Dn = np.einsum("ij,gj->gi", D, n)
-        den = np.einsum("gi,gi->g", Dn, n)
-        D_ep = D[None, :, :] - np.einsum("gi,gj->gij", Dn, Dn) / den[:, None, None]
-        return np.where(F[:, None, None] <= 0.0, D[None, :, :], D_ep)
+        M = np.eye(4)[None, :, :] + mu * np.einsum("ij,gjk->gik", D, A)
+        rhs = np.broadcast_to(D, (g, 4, 4))
+        X = np.empty_like(rhs)
+        for k in range(g):
+            try:
+                X[k] = np.linalg.solve(M[k], rhs[k])
+            except np.linalg.LinAlgError:
+                X[k] = D
+        return np.where(F[:, None, None] <= 0.0, D[None, :, :], X)
 
     # -- solve ---------------------------------------------------------
     def solve(self, eps_a: float, state=None):
