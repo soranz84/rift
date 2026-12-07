@@ -12,6 +12,24 @@ from typing import Protocol, Tuple
 import numpy as np
 
 
+def numerical_tangent(material, stress, dstrain, state, h=1e-6):
+    """Algorithmic tangent d(stress)/d(strain) by central differences.
+
+    The material update is treated as a black box, so the tangent includes
+    whatever return mapping and state update the material implements.
+    """
+    stress = np.asarray(stress, float)
+    dstrain = np.asarray(dstrain, float)
+    n = dstrain.size
+    J = np.empty((2, n))
+    for i in range(n):
+        e = np.zeros(n); e[i] = h
+        sp, _ = material.update(stress, dstrain + e, state)
+        sm, _ = material.update(stress, dstrain - e, state)
+        J[:, i] = (np.asarray(sp) - np.asarray(sm)) / (2.0 * h)
+    return J
+
+
 @dataclass
 class TriaxialState:
     """Committed state for a drained triaxial material point."""
@@ -54,3 +72,6 @@ class ElasticTriaxial:
                            fabric=state.fabric,
                            plastic_volume=state.plastic_volume)
         return (q + dq, p + dp), st
+
+    def tangent(self, stress, dstrain, state, h=1e-6):
+        return numerical_tangent(self, stress, dstrain, state, h)
