@@ -122,7 +122,11 @@ class AxisymTriax:
         self.vp_max_iter = int(vp_max_iter)
         self.vp_tol = float(vp_tol)
         self.n_gp = mesh.n_elements * 4
-        self.e0 = np.full(self.n_gp, sand["e_max"] - Dr0 * (sand["e_max"] - sand["e_min"]))
+        dr0 = np.asarray(Dr0, float)
+        if dr0.ndim == 0:
+            self.e0 = np.full(self.n_gp, sand["e_max"] - float(dr0) * (sand["e_max"] - sand["e_min"]))
+        else:
+            self.e0 = np.repeat(sand["e_max"] - dr0 * (sand["e_max"] - sand["e_min"]), 4)
         self.evp_vol = np.zeros(self.n_gp)
         self.s_gp = np.zeros(self.n_gp)
         self.eps_vp = np.zeros((mesh.n_elements, 4, 4))

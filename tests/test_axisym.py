@@ -39,3 +39,17 @@ def test_drained_triax_keeps_radial_and_hoop_equal():
     assert np.max(np.abs(sig[:, 0] - sig[:, 2])) < 1e-6
     q, ev = ana.measures()
     assert q > 0.0
+
+
+def test_per_element_density():
+    """Per-element initial density is accepted and expanded to Gauss points."""
+    mesh = AxisymMesh(0.0, 0.025, 0.0, 0.100, 2, 4)
+    field = AxisymField(mesh)
+    sand = dict(Mc=1.38, k=0.26, Dr_c_100=0.35, beta=0.064,
+                e_max=0.90, e_min=0.50,
+                flow_coef=[0.2, -0.1, 0.1, 0.0, 0.0])
+    dr = np.array([0.30, 0.70] * (mesh.n_elements // 2))
+    ana = AxisymTriax(mesh, field, sand, E=30e3, nu=0.3, Dr0=dr,
+                      sigma3=100.0, vp_mu=2e-5, vp_max_iter=50, vp_tol=0.1)
+    assert ana.e0.size == mesh.n_elements * 4
+    assert abs(ana.e0[0] - (sand["e_max"] - 0.30 * (sand["e_max"] - sand["e_min"]))) < 1e-12
