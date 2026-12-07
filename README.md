@@ -25,6 +25,20 @@ checked by both methods.
   triaxial element: the flow rule has no r-z plastic shear, so it does not
   model shear bands. It is separate from the plane-strain slope driver.
 
+## Groundwater seepage (`rift.seepage`, in development)
+
+Steady saturated–unsaturated seepage by finite elements (3-/6-node triangles,
+4-/8-node quadrilaterals): fixed heads, edge inflows, seepage faces, anisotropic
+conductivity, unsaturated conductivity from a table, Gardner or van Genuchten
+(Picard iteration; a non-converged solution is flagged and must not be used).
+It is a library module (`rift.seepage.solve_steady`), not yet in the input
+format or the command line. Its purpose is to give brink (limit equilibrium) and
+rift (SRM) pore pressures from one seepage calculation.
+
+Verification: `verification/slide_groundwater/` solves the models of the Slide2
+Groundwater Verification Manual on Slide's own meshes and compares the total
+heads node by node (`comparison.md`). Transient flow is not implemented.
+
 ## Install
 
 ```bash

@@ -1,0 +1,503 @@
+[
+ {
+  "file": "groundwater #001_1.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "simple-as-saturated"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.02,
+  "converged": true,
+  "iterations": 1,
+  "max_abs_dh": 0.06318534631334849,
+  "max_rel_dh": 0.038640745054640706,
+  "mean_rel_dh": 0.0018391314584577008,
+  "slide_min_pressure_head": -0.84387,
+  "n_nodes": 410,
+  "n_fluxes": 19,
+  "comparable": false,
+  "note": "Slide's solution has negative pressure heads where its undocumented Simple function applies"
+ },
+ {
+  "file": "groundwater #001_2.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "simple-as-saturated"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.01,
+  "converged": true,
+  "iterations": 1,
+  "max_abs_dh": 0.07698993883355332,
+  "max_rel_dh": 0.04723888749144269,
+  "mean_rel_dh": 0.0022201161262568685,
+  "slide_min_pressure_head": -0.85383,
+  "n_nodes": 315,
+  "n_fluxes": 20,
+  "comparable": false,
+  "note": "Slide's solution has negative pressure heads where its undocumented Simple function applies"
+ },
+ {
+  "file": "groundwater #002.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "table"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.03,
+  "converged": true,
+  "iterations": 2,
+  "max_abs_dh": 4.991575003221449e-06,
+  "max_rel_dh": 4.991575003221449e-06,
+  "mean_rel_dh": 2.143776435878275e-06,
+  "slide_min_pressure_head": -3.9856,
+  "n_nodes": 947,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #003.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "simple-as-saturated"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.01,
+  "converged": true,
+  "iterations": 1,
+  "max_abs_dh": 1.6299136296510857,
+  "max_rel_dh": 0.32598272593021715,
+  "mean_rel_dh": 0.11585306074746704,
+  "slide_min_pressure_head": -10.0,
+  "n_nodes": 240,
+  "n_fluxes": 0,
+  "comparable": false,
+  "note": "Slide's solution has negative pressure heads where its undocumented Simple function applies"
+ },
+ {
+  "file": "groundwater #004.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "simple-as-saturated"
+  ],
+  "seepage_candidates": 26,
+  "seconds": 0.01,
+  "converged": true,
+  "iterations": 3,
+  "max_abs_dh": 0.1336144290723249,
+  "max_rel_dh": 0.033403607268081226,
+  "mean_rel_dh": 0.0078695418479713,
+  "slide_min_pressure_head": -1.8876,
+  "n_nodes": 254,
+  "n_fluxes": 0,
+  "comparable": false,
+  "note": "Slide's solution has negative pressure heads where its undocumented Simple function applies"
+ },
+ {
+  "file": "groundwater #005.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "simple-as-saturated"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.06,
+  "converged": true,
+  "iterations": 1,
+  "max_abs_dh": 4.997970286702014e-05,
+  "max_rel_dh": 8.32995047783669e-06,
+  "mean_rel_dh": 4.03200841789717e-06,
+  "slide_min_pressure_head": -0.20928,
+  "n_nodes": 2257,
+  "n_fluxes": 0,
+  "comparable": false,
+  "note": "Slide's solution has negative pressure heads where its undocumented Simple function applies"
+ },
+ {
+  "file": "groundwater #006_1.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "table"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.02,
+  "converged": true,
+  "iterations": 8,
+  "max_abs_dh": 0.022795222363116707,
+  "max_rel_dh": 0.0022795222363116707,
+  "mean_rel_dh": 0.0007834994265737636,
+  "slide_min_pressure_head": -4.9263,
+  "n_nodes": 195,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #006_2.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "table"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.01,
+  "converged": true,
+  "iterations": 6,
+  "max_abs_dh": 0.012028913414159348,
+  "max_rel_dh": 0.0012028913414159348,
+  "mean_rel_dh": 0.0002791140078042686,
+  "slide_min_pressure_head": -3.1715,
+  "n_nodes": 195,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #006_3.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "table"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.02,
+  "converged": true,
+  "iterations": 13,
+  "max_abs_dh": 0.19465734352943453,
+  "max_rel_dh": 0.019465734352943454,
+  "mean_rel_dh": 0.0037928549980499613,
+  "slide_min_pressure_head": -6.9895,
+  "n_nodes": 195,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #006_4.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "table"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.02,
+  "converged": true,
+  "iterations": 7,
+  "max_abs_dh": 0.035579791374020786,
+  "max_rel_dh": 0.0035579791374020786,
+  "mean_rel_dh": 0.0009600228776968015,
+  "slide_min_pressure_head": -3.6091,
+  "n_nodes": 195,
+  "n_fluxes": 14,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #006_5.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "table"
+  ],
+  "seepage_candidates": 15,
+  "seconds": 0.02,
+  "converged": true,
+  "iterations": 7,
+  "max_abs_dh": 0.011523073491790825,
+  "max_rel_dh": 0.0011523073491790826,
+  "mean_rel_dh": 0.0003321508736034675,
+  "slide_min_pressure_head": -3.6368,
+  "n_nodes": 195,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #007.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "table"
+  ],
+  "seepage_candidates": 14,
+  "seconds": 0.02,
+  "converged": true,
+  "iterations": 5,
+  "max_abs_dh": 4.969793325981797e-06,
+  "max_rel_dh": 7.80702083945741e-06,
+  "mean_rel_dh": 3.929235411988334e-06,
+  "slide_min_pressure_head": -0.13378,
+  "n_nodes": 327,
+  "n_fluxes": 6,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #008.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "gardner"
+  ],
+  "seepage_candidates": 8,
+  "seconds": 0.04,
+  "converged": true,
+  "iterations": 14,
+  "max_abs_dh": 0.0004468356457544287,
+  "max_rel_dh": 0.0012956640060151033,
+  "mean_rel_dh": 0.0003283132467731728,
+  "slide_min_pressure_head": -0.21392,
+  "n_nodes": 210,
+  "n_fluxes": 20,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #009_1.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "table"
+  ],
+  "seepage_candidates": 51,
+  "seconds": 0.15,
+  "converged": true,
+  "iterations": 11,
+  "max_abs_dh": 0.08607899528777807,
+  "max_rel_dh": 0.00465291866420422,
+  "mean_rel_dh": 0.0005311927750118392,
+  "slide_min_pressure_head": -4.9274,
+  "n_nodes": 1260,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #009_2.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "table"
+  ],
+  "seepage_candidates": 48,
+  "seconds": 8.91,
+  "converged": false,
+  "iterations": 1000,
+  "max_abs_dh": 1.2675137683921045,
+  "max_rel_dh": 0.03168784420980261,
+  "mean_rel_dh": 0.001992237066805239,
+  "slide_min_pressure_head": -20.833,
+  "n_nodes": 1505,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #010_1.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "van_genuchten"
+  ],
+  "seepage_candidates": 71,
+  "seconds": 0.52,
+  "converged": true,
+  "iterations": 22,
+  "max_abs_dh": 0.0431790743974414,
+  "max_rel_dh": 0.005397384299680175,
+  "mean_rel_dh": 0.00024241698538526532,
+  "slide_min_pressure_head": -3.7198,
+  "n_nodes": 2076,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #010_2.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "van_genuchten"
+  ],
+  "seepage_candidates": 63,
+  "seconds": 0.4,
+  "converged": true,
+  "iterations": 19,
+  "max_abs_dh": 0.038039634644682074,
+  "max_rel_dh": 0.006339939107447012,
+  "mean_rel_dh": 0.00024815623990499883,
+  "slide_min_pressure_head": -3.4317,
+  "n_nodes": 2076,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #010_3.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "van_genuchten"
+  ],
+  "seepage_candidates": 55,
+  "seconds": 0.34,
+  "converged": true,
+  "iterations": 13,
+  "max_abs_dh": 0.027127271928363506,
+  "max_rel_dh": 0.006781817982090876,
+  "mean_rel_dh": 0.00020967602930221224,
+  "slide_min_pressure_head": -2.7922,
+  "n_nodes": 2076,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #010_4.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "van_genuchten"
+  ],
+  "seepage_candidates": 47,
+  "seconds": 0.25,
+  "converged": true,
+  "iterations": 8,
+  "max_abs_dh": 0.004826891615570261,
+  "max_rel_dh": 0.0024134458077851306,
+  "mean_rel_dh": 0.00011652554615679904,
+  "slide_min_pressure_head": -1.6562,
+  "n_nodes": 2076,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #011_1.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "gardner"
+  ],
+  "seepage_candidates": 71,
+  "seconds": 0.22,
+  "converged": true,
+  "iterations": 16,
+  "max_abs_dh": 0.24289994722076358,
+  "max_rel_dh": 0.00607249868051909,
+  "mean_rel_dh": 0.000571986812543207,
+  "slide_min_pressure_head": -12.265,
+  "n_nodes": 1826,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #011_2.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "gardner"
+  ],
+  "seepage_candidates": 39,
+  "seconds": 0.16,
+  "converged": true,
+  "iterations": 17,
+  "max_abs_dh": 0.08645956651539422,
+  "max_rel_dh": 0.0048033092508552346,
+  "mean_rel_dh": 0.00011627671492298999,
+  "slide_min_pressure_head": -15.184,
+  "n_nodes": 1424,
+  "n_fluxes": 0,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #012.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "simple-as-saturated"
+  ],
+  "seepage_candidates": 78,
+  "seconds": 0.08,
+  "converged": true,
+  "iterations": 3,
+  "max_abs_dh": 6.208159087421592,
+  "max_rel_dh": 0.12416318174843184,
+  "mean_rel_dh": 0.03743625838342427,
+  "slide_min_pressure_head": -21.699,
+  "n_nodes": 1854,
+  "n_fluxes": 0,
+  "comparable": false,
+  "note": "Slide's solution has negative pressure heads where its undocumented Simple function applies"
+ },
+ {
+  "file": "groundwater #013.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "simple-as-saturated"
+  ],
+  "seepage_candidates": 81,
+  "seconds": 0.08,
+  "converged": true,
+  "iterations": 3,
+  "max_abs_dh": 8.369438196673475,
+  "max_rel_dh": 0.1673887639334695,
+  "mean_rel_dh": 0.06526012413764859,
+  "slide_min_pressure_head": -28.287,
+  "n_nodes": 1767,
+  "n_fluxes": 0,
+  "comparable": false,
+  "note": "Slide's solution has negative pressure heads where its undocumented Simple function applies"
+ },
+ {
+  "file": "groundwater #014_1.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "gardner"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.47,
+  "converged": true,
+  "iterations": 6,
+  "max_abs_dh": 0.0014660506724735178,
+  "max_rel_dh": 0.01011069429292081,
+  "mean_rel_dh": 0.00253878620177888,
+  "slide_min_pressure_head": -0.855,
+  "n_nodes": 8005,
+  "n_fluxes": 2,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #014_2.slim",
+  "duplicate_fluxes_dropped": 0,
+  "models": [
+   "gardner"
+  ],
+  "seepage_candidates": 0,
+  "seconds": 0.5,
+  "converged": true,
+  "iterations": 6,
+  "max_abs_dh": 0.0018956531160188028,
+  "max_rel_dh": 0.012230020103347113,
+  "mean_rel_dh": 0.003049391680167933,
+  "slide_min_pressure_head": -1.155,
+  "n_nodes": 8005,
+  "n_fluxes": 2,
+  "comparable": true
+ },
+ {
+  "file": "groundwater #015_1.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #015_2.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #016_1.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #016_2.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #016_3.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #017.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #018.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #019.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #020.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #021_1.slim",
+  "status": "skipped: transient (not implemented)"
+ },
+ {
+  "file": "groundwater #021_2.slim",
+  "status": "skipped: transient (not implemented)"
+ }
+]
